@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AGE DELAY 2027 – materiały z wykładu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+body{margin:0}img{max-width:100%}
+
+/* Layout: one reading column of slide cards, grouped in chapters, sticky chapter nav. Pastel serum colours on a cool-white ground. */
+:root{
+  --bg:#f6f5f8; --card:#ffffff; --fg:#26232b; --dim:#6a6573; --line:#e3e0ea;
+  --accent:#7a5ea8; --accent-soft:#ece6f6; --tint:#f1eef6;
+  --A:#1f8a5b; --B:#2f6fb5; --C:#b97a12; --D:#c0453f; --on:#ffffff;
+  --head:'Manrope',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17151b; --card:#211e27; --fg:#eeeaf4; --dim:#a9a2b6; --line:#35303f;
+  --accent:#b9a2e3; --accent-soft:#2e2740; --tint:#28242f;
+  --A:#4cc38e; --B:#6fa8e6; --C:#e2a84a; --D:#ee7a73; --on:#17151b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17151b; --card:#211e27; --fg:#eeeaf4; --dim:#a9a2b6; --line:#35303f;
+  --accent:#b9a2e3; --accent-soft:#2e2740; --tint:#28242f;
+  --A:#4cc38e; --B:#6fa8e6; --C:#e2a84a; --D:#ee7a73; --on:#17151b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:880px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3,h4{font-family:var(--head);text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.hero img.logo{width:190px;border-radius:4px}
+.hero .eyebrow,.eyebrow{font:700 12px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(34px,7vw,56px);font-weight:800;letter-spacing:-.02em}
+.hero .lead{font-size:19px;color:var(--dim);max-width:60ch}
+.who{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.who img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top}
+.who div{min-width:0;flex:1 1 220px}
+.who b{font-family:var(--head);font-size:17px}
+.who span{display:block;color:var(--dim);font-size:14.5px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;font:700 13px var(--head);color:var(--fg);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.ch{display:flex;flex-direction:column;gap:14px;scroll-margin-top:64px}
+.chh{display:flex;gap:18px;align-items:center;background:var(--accent-soft);border-radius:20px;padding:22px 24px;margin-top:22px}
+.chh .num{font:800 54px/1 var(--head);color:var(--accent)}
+.chh>div{min-width:0;flex:1}
+.chh h2{font-size:clamp(22px,4.4vw,30px);font-weight:800}
+.chh img{width:92px;height:92px;border-radius:16px;object-fit:cover;object-position:top;flex:none}
+.s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.s .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.s .top>div{min-width:0}
+.s h3{font-size:21px;font-weight:700}
+.s .sub{color:var(--dim);margin-top:4px}
+.n{font:700 12px var(--head);color:var(--dim);letter-spacing:.08em}
+.ev{flex:none;font:700 12px var(--head);color:var(--on);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.ev.A{background:var(--A)}.ev.B{background:var(--B)}.ev.C{background:var(--C)}.ev.D{background:var(--D)}
+ul.pts,ol.pts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stats>div{background:var(--tint);border-radius:12px;padding:12px 14px;min-width:0}
+.stats b{display:block;font:800 30px/1.1 var(--head);color:var(--accent);font-variant-numeric:tabular-nums}
+.stats span{font-size:14.5px;color:var(--dim)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cols>div{background:var(--tint);border-radius:12px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.cols h4{font-size:15.5px;font-weight:700}
+.cols p,.cols li{font-size:14.5px}
+.cols .tag{font:700 11.5px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cols img{border-radius:10px;width:100%;aspect-ratio:1;object-fit:cover}
+.cols img.wide{aspect-ratio:16/9}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 13px/30px var(--head);width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);text-align:center}
+.steps b{font-family:var(--head)}
+.box{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.tk{border-top:1px dashed var(--line);padding-top:10px;font-weight:600}
+.tk::before{content:"Do zapamiętania: ";font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.src{font-size:12.5px;color:var(--dim)}
+.fig{border-radius:12px;width:100%;background:#fff}
+.prod{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.prod>img{border-radius:12px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.prod>div{min-width:0;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.act{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px}
+.act dt{font:700 14.5px var(--head);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.act dd{margin:0}
+.act dd span{color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:14.5px}
+.two>div{background:var(--tint);border-radius:12px;padding:10px 12px}
+.two b{display:block;font:700 12px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13.5px;min-width:720px;width:100%}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--head);background:var(--tint)}
+.fm{display:flex;flex-direction:column;gap:8px}
+.fm div{display:flex;gap:12px;justify-content:space-between;align-items:center;background:var(--tint);border-radius:12px;padding:10px 14px}
+.fm span{min-width:0}
+.big{font:700 clamp(20px,4vw,26px)/1.3 var(--head);text-wrap:balance}
+.foot{text-align:center;color:var(--dim);font-size:14px;padding-top:16px}
+.foot img{width:170px;border-radius:4px}
+a{color:var(--accent)}
+@media (max-width:560px){.prod{grid-template-columns:1fr}.prod>img{max-width:180px}.chh img{display:none}.chh .num{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <img class="logo" src="img/image2.png" alt="Dermalosophy Advanced Cosmetics">
+  <p class="eyebrow">Materiały dla uczestników wykładu · Nadchodzi 2027</p>
+  <h1>AGE DELAY</h1>
+  <p class="lead">Przyszłość profesjonalnego odmładzania skóry. Poza anti-aging: personalizacja, regeneracja i długowieczność skóry.</p>
+  <div class="who">
+    <img src="img/image5.jpg" alt="Itay Selsky">
+    <div><b>Itay Selsky</b><span>CEO Dermalosophy · od 16 lat tworzy rozwiązania dla skóry razem z kosmetologami</span><span>Dystrybucja wyłącznie profesjonalna: najpierw diagnoza, potem produkt.</span></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Rozdziały">
+  <a href="#r1">01 Trendy</a><a href="#r2">02 Długowieczność</a><a href="#r3">03 Bariera</a><a href="#r4">04 Regeneracja</a><a href="#r5">05 Składniki</a><a href="#r6">06 Hype vs nauka</a><a href="#r7">07 Metoda i produkty</a><a href="#r8">08 Terapie łączone</a><a href="#r9">09 Sprzedaż</a><a href="#r10">10 Wnioski</a>
+</nav>
+<section class="ch" id="r1">
+<article class="s">
+  <div class="top"><div><p class="n">PYTANIE OTWIERAJĄCE</p><h3>Czy leczymy starzejącą się skórę, czy niewłaściwe oznaki starzenia?</h3></div></div>
+  <div class="cols">
+    <div><p class="tag">A</p><h4>Najpierw zmarszczki</h4></div>
+    <div><p class="tag">B</p><h4>Najpierw bariera i stan zapalny</h4></div>
+    <div><p class="tag">C</p><h4>To zależy od skóry</h4></div>
+  </div>
+  <p class="tk">Widoczny objaw nie zawsze jest właściwym celem.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">CELE I AGENDA</p><h3>Dzisiejsza droga</h3></div></div>
+  <ol class="steps">
+    <li><span>Zrozumieć, dlaczego skóra starzeje się różnie</span></li>
+    <li><span>Oddzielić prawdziwe przełomy od marketingowego szumu</span></li>
+    <li><span>Bezpiecznie łączyć gabinet, urządzenia i pielęgnację domową</span></li>
+    <li><span>Budować spersonalizowane ścieżki skóry, które sprzedają się same</span></li>
+  </ol>
+</article>
+<div class="chh"><span class="num">01</span><div><p class="eyebrow">Rozdział 1</p><h2>Top 5 globalnych trendów: droga do 2027</h2></div></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 5</p><h3>Pięć zmian, które odmienią profesjonalną kosmetologię</h3></div></div>
+  <ol class="steps">
+    <li><span><b>Skin Longevity, czyli długowieczność skóry</b> <span class="ev B">Dowody B</span><br>Od naprawiania objawów do ochrony funkcji skóry w czasie.</span></li>
+    <li><span><b>Inteligencja bariery i mikrobiomu</b> <span class="ev A">Dowody A</span><br>Najpierw odbuduj, potem stymuluj.</span></li>
+    <li><span><b>Estetyka regeneracyjna</b> <span class="ev C">Dowody C</span><br>Egzosomy, PDRN/PN, peptydy: sygnał, nie objętość.</span></li>
+    <li><span><b>Precyzyjna personalizacja</b> <span class="ev B">Dowody B</span><br>Protokoły oparte na diagnozie; gabinet i dom jako jeden plan.</span></li>
+    <li><span><b>Dowody zamiast szumu</b> <span class="ev A">Dowody A</span><br>Klientki chcą dowodów, nie modnych haseł.</span></li>
+  </ol>
+  <div class="box"><b>Skala dowodów używana w całym wykładzie:</b> A – dobrze wykazane w badaniach na ludziach · B – obiecujące, małe badania kontrolowane · C – wschodzące, głównie dane laboratoryjne · D – nie wykazane.</div>
+  <p class="tk">Pięć soczewek, przez które warto oceniać każdy nowy produkt lub urządzenie.</p>
+  <p class="src">Źródła: Euromonitor, Top Five Trends 2026–27 · McKinsey, State of Beauty 2025 · Mintel, 2026 Global BPC Predictions</p>
+</article>
+</section>
+
+<section class="ch" id="r2">
+<div class="chh"><span class="num">02</span><div><p class="eyebrow">Rozdział 2</p><h2>Długowieczność skóry i biologia starzenia</h2></div><img src="img/image6.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 7</p><h3>Od anti-aging do age delay</h3><p class="sub">Cel przesuwa się z cofania lat na ochronę funkcji skóry.</p></div></div>
+  <div class="box"><b>Anti-aging:</b> walka ze zmarszczkami → <b>Age delay:</b> utrzymanie skóry w dobrej funkcji</div>
+  <div class="cols">
+    <div><p class="tag">do 35–40 lat</p><h4>Pre-ageing</h4><p>Profilaktyka, słońce, bariera, wczesne przebarwienia</p></div>
+    <div><p class="tag">40–60 lat</p><h4>Ageless</h4><p>Zmiany hormonalne, jędrność, koloryt, regeneracja</p></div>
+    <div><p class="tag">60+</p><h4>Pro-ageing</h4><p>Cienka, delikatna skóra, komfort, odporność</p></div>
+  </div>
+  <p class="tk">Mów o etapach życia, nie o liczbie lat.</p>
+  <p class="src">Źródła: Euromonitor / HPC Today 3-2026</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 8</p><h3>12 cech starzenia, z których 5 liczy się w gabinecie</h3><p class="sub">Nauka wymienia 12 mechanizmów; kosmetyki mogą wpływać na kilka z nich.</p></div></div>
+  <ol class="steps">
+    <li><span><b>Przewlekły stan zapalny</b> – inflammaging</span></li>
+    <li><span><b>Starzenie komórkowe (senescencja)</b> – sygnały SASP</span></li>
+    <li><span><b>Dysfunkcja mitochondriów</b> – energia, wolne rodniki (ROS)</span></li>
+    <li><span><b>Zaburzona komunikacja komórek</b> – macierz zewnątrzkomórkowa, fibroblasty</span></li>
+    <li><span><b>Dysbioza</b> – mikrobiom skóry</span></li>
+  </ol>
+  <p><b>+ czynniki zewnętrzne:</b> UV, glikacja, zanieczyszczenia</p>
+  <p class="src">Poza zasięgiem kosmetyków: niestabilność genomu, skracanie telomerów, zmiany epigenetyczne, utrata proteostazy, wyczerpanie komórek macierzystych, zaburzona autofagia, rozregulowane wyczuwanie składników odżywczych.</p>
+  <p class="tk">Skup protokoły na pięciu mechanizmach, na które masz wpływ.</p>
+  <p class="src">Źródła: López-Otín i wsp., Cell 2023 · Premium Beauty News / Euromonitor</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 9</p><h3>Najsilniejszy dowód anti-aging to wciąż filtr przeciwsłoneczny</h3><p class="sub">Badanie z randomizacją: codzienny filtr spowolnił widoczne starzenie skóry.</p></div><span class="ev A">Dowody A</span></div>
+  <div class="stats">
+    <div><b>903</b><span>dorosłych poniżej 55 lat, przydzielonych losowo</span></div>
+    <div><b>4,5 roku</b><span>obserwacji, badanie Nambour, Australia</span></div>
+    <div><b>24%</b><span>mniejsze ryzyko nasilenia oznak starzenia przy codziennym filtrze niż przy stosowaniu „od czasu do czasu”</span></div>
+    <div><b>298</b><span>kobiet: miłośniczki słońca miały więcej przebarwień i zmarszczek w każdym wieku (Flament 2013)</span></div>
+  </div>
+  <p class="tk">Codzienny SPF to pierwszy produkt długowieczności, przez cały rok.</p>
+  <p class="src">Źródła: Hughes i wsp., Ann Intern Med 2013 · Flament i wsp., CCID 2013</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 10</p><h3>Inflammaging zaczyna się w barierze</h3><p class="sub">Nieszczelna bariera stale wysyła sygnały zapalne.</p></div><span class="ev B">Dowody B</span></div>
+  <ol class="steps">
+    <li><span>Starzejąca się bariera: mniej lipidów, wyższe pH, wolniejsza naprawa</span></li>
+    <li><span>Ciągłe uwalnianie cytokin (IL-1β, IL-6, TNF-α)</span></li>
+    <li><span>Przewlekły stan zapalny o niskim nasileniu</span></li>
+    <li><span>Rozpad kolagenu, przebarwienia, nadwrażliwość</span></li>
+  </ol>
+  <div class="box"><b>Dowód, badanie pilotażowe:</b> 33 starsze osoby stosowały emolient odbudowujący barierę 2 razy dziennie przez 30 dni. Bariera się poprawiła, poziomy IL-1β i IL-6 we krwi wróciły do normy, a TNF-α spadł.</div>
+  <p class="tk">Odbudowa bariery to zabieg anti-aging, a nie „podstawowy” krok.</p>
+  <p class="src">Źródła: Ye i wsp., JEADV 2019</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 11</p><h3>Menopauza: najszybszy rozdział starzenia skóry</h3><p class="sub">Spadek estrogenów przyspiesza utratę kolagenu, suchość i nadwrażliwość.</p></div><span class="ev B">Dowody B</span></div>
+  <div class="stats">
+    <div><b>~30%</b><span>kolagenu skóry właściwej ubywa w pierwszych 5 latach po menopauzie (często cytowana wartość)</span></div>
+    <div><b>~2%</b><span>rocznie w kolejnych latach</span></div>
+    <div><b>+48%</b><span>kolagenu w skórze kobiet na terapii hormonalnej w porównaniu z grupą kontrolną (badanie biopsyjne)</span></div>
+  </div>
+  <p><b>Co to oznacza w gabinecie</b></p>
+  <ul class="pts">
+    <li>Cieńszy naskórek, wolniejsza regeneracja bariery</li>
+    <li>Słabsze nawilżenie, więcej nadwrażliwości i zaczerwienień</li>
+    <li>Zmiany mikrobiomu twarzy: mniej Cutibacterium, większa różnorodność</li>
+    <li>Traktuj to jako stan skóry, a nie wiek</li>
+  </ul>
+  <p class="tk">Skóra w okresie okołomenopauzalnym: najpierw odbuduj, stymuluj delikatnie.</p>
+  <p class="src">Źródła: British Skin Foundation 2022 · Brincat i wsp., BMJ 1983 · Front Aging 2024 · JAAD 2005</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 12</p><h3>Ten sam wiek. Dwie różne skóry</h3><p class="sub">Wiek metrykalny to liczba. O zabiegu decyduje stan skóry.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">Klientka A · 48 lat</p><h4>Codzienny SPF, nie pali</h4><ul class="pts"><li>Stabilna bariera, lekka wiotkość</li><li>Równy koloryt, dobra regeneracja</li><li><b>Można stymulować: peelingi, peptydy, urządzenia</b></li></ul></div>
+    <div><p class="tag">Klientka B · 48 lat</p><h4>Kocha słońce, perimenopauza</h4><ul class="pts"><li>Odwodniona, reaktywna, podwyższony TEWL</li><li>Przebarwienia i szary koloryt</li><li><b>Najpierw 4–6 tygodni odbudowy, potem stymulacja</b></li></ul></div>
+  </div>
+  <p class="big">Ta sama data urodzenia. Czy dałabyś im ten sam protokół?</p>
+  <p class="tk">Nigdy nie dobieraj protokołu wyłącznie według wieku.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 13</p><h3>Co kosmetyki mogą wykazać, a czego nie</h3><p class="sub">Odróżniaj deklaracje dotyczące wyglądu od obietnic biologicznych.</p></div></div>
+  <div class="fm">
+    <div><span><b>Dobrze wykazane:</b> SPF spowalnia fotostarzenie; retinoidy, AHA i odbudowa bariery poprawiają widoczne oznaki</span><span class="ev A">A</span></div>
+    <div><span><b>Obiecujące:</b> peptydy senomorficzne, peptydy miedziowe, światło PBM – małe badania kontrolowane</span><span class="ev B">B</span></div>
+    <div><span><b>Wschodzące:</b> serum z egzosomami, „naprawa DNA”, ergotioneina – głównie dane laboratoryjne</span><span class="ev C">C</span></div>
+    <div><span><b>Nie wykazane:</b> „cofa wiek biologiczny”, „odmłodzenie komórkowe” całej twarzy</span><span class="ev D">D</span></div>
+  </div>
+  <div class="box"><b>Przykład:</b> peptyd senomorficzny OS-01. Badanie 12-tygodniowe, połowa twarzy kontra podłoże bez substancji aktywnej, 22 osoby. Lepsze zmarszczki i tekstura. Obiecujące, ale małe.</div>
+  <p class="tk">Zanim uwierzysz w obietnicę, zapytaj: „jaka klasa dowodów?”</p>
+  <p class="src">Źródła: Zonari i wsp., J Cosmet Dermatol 2024 · Hughes i wsp., Ann Intern Med 2013</p>
+</article>
+</section>
+
+<section class="ch" id="r3">
+<div class="chh"><span class="num">03</span><div><p class="eyebrow">Rozdział 3</p><h2>Mikrobiom skóry i inteligencja bariery</h2></div><img src="img/image7.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 15</p><h3>Eubioza i dysbioza: język tego rozdziału</h3><p class="sub">Zrównoważony ekosystem skóry chroni, a zaburzony wywołuje stan zapalny.</p></div><span class="ev B">Dowody B</span></div>
+  <div class="cols">
+    <div><img class="wide" src="img/image8.jpg" alt="Ilustracja: skóra w eubiozie"><p class="tag">Eubioza · równowaga</p><ul class="pts"><li>Różnorodna społeczność: S. epidermidis, C. acnes, Malassezia i wiele innych w równowadze</li><li>Kwaśne pH 4,5–5,5, nienaruszone lipidy, mała utrata wody</li><li>Przyjazne drobnoustroje konkurują z patogenami i uspokajają odporność</li></ul></div>
+    <div><img class="wide" src="img/image9.jpg" alt="Ilustracja: skóra w dysbiozie"><p class="tag">Dysbioza · brak równowagi</p><ul class="pts"><li>Mniejsza różnorodność albo dominacja jednego gatunku (np. S. aureus w skórze atopowej)</li><li>Wyższe pH, uszkodzona bariera, większa utrata wody</li><li>Sygnały zapalne: zaczerwienienie, nadwrażliwość, inflammaging</li></ul></div>
+  </div>
+  <div class="box"><b>Co ją wywołuje:</b> zbyt intensywne oczyszczanie · za dużo substancji aktywnych · produkty o wysokim pH · antybiotyki · wiek i menopauza. <b>Nasze zadanie: przywrócić skórze eubiozę.</b></div>
+  <p class="tk">Eubioza to równowaga; większość przyczyn dysbiozy kryje się w codziennej rutynie.</p>
+  <p class="src">Źródła: Swaney i wsp., Front Aging 2025 · Jung i wsp., Microorganisms 2024 · Front Aging 2024 · van Belkum i wsp., Front Microbiomes 2023</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 16</p><h3>Bariera to Twój pierwszy narząd anti-aging</h3><p class="sub">Lipidy, pH, nawilżenie i drobnoustroje działają jako jeden system.</p></div><span class="ev A">Dowody A</span></div>
+  <img class="fig" src="img/image10.png" alt="Przekrój bariery skórnej z pięcioma warstwami oznaczonymi numerami 1–5">
+  <ol class="steps">
+    <li><span><b>Mikrobiom – strażnicy.</b> Żywa tarcza: konkuruje z patogenami, trenuje odporność</span></li>
+    <li><span><b>Płaszcz kwasowy, pH 4,5–5,5 – tarcza.</b> Utrzymuje pracę enzymów budujących lipidy</span></li>
+    <li><span><b>Lipidy – zaprawa.</b> Ceramidy, cholesterol i kwasy tłuszczowe zatrzymują utratę wody (TEWL)</span></li>
+    <li><span><b>Korneocyty + NMF – cegły.</b> Wiążą wodę i dają wytrzymałość mechaniczną</span></li>
+    <li><span><b>Żywy naskórek – fabryka.</b> Tworzy nowe komórki i lipidy, wysyła sygnały naprawcze</span></li>
+  </ol>
+  <div class="box">Z zewnątrz: UV · zanieczyszczenia · agresywne substancje aktywne · patogeny. Bariera decyduje, co wnika, a co zostaje w skórze.</div>
+  <p class="tk">Pięć części, jeden mur: strażnicy, tarcza, zaprawa, cegły, fabryka.</p>
+  <p class="src">Źródła: Ye i wsp., JEADV 2019</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 17</p><h3>Epidemia „więcej substancji aktywnych”</h3><p class="sub">Nadmierna pielęgnacja to dziś jedna z głównych przyczyn skóry wrażliwej i wyglądającej starzej.</p></div><span class="ev B">Dowody B</span></div>
+  <div class="stats">
+    <div><b>11</b><span>potencjalnie drażniących substancji aktywnych, średnio, w najczęściej oglądanych rutynach na TikToku (Pediatrics, 2025)</span></div>
+    <div><b>26%</b><span>porannych rutyn zawierało filtr przeciwsłoneczny</span></div>
+    <div><b>2025</b><span>dermatolodzy opisują uszkodzenia bariery po łączeniu retinoidów, drażniących kwasów, witaminy C i BPO</span></div>
+    <div><b>Ta sama substancja</b><span>nakładana kilka razy nieświadomie, bo ukryta w różnych produktach</span></div>
+  </div>
+  <p><b>Odpowiedź: kultura pielęgnacji domowej</b></p>
+  <div class="cols">
+    <div><h4>Spersonalizowana, nie modna</h4><p>Mniej produktów, dobranych na podstawie mapy skóry</p></div>
+    <div><h4>Dyscyplina wygrywa z intensywnością</h4><p>Te same kroki rano i wieczorem, każdego dnia</p></div>
+    <div><h4>Jeden plan, dwa miejsca</h4><p>Gabinet ustala plan, pielęgnacja domowa utrzymuje efekt</p></div>
+  </div>
+  <p class="tk">Spersonalizowana rutyna domowa, prowadzona z dyscypliną, wygrywa z dokładaniem kolejnych substancji aktywnych.</p>
+  <p class="src">Źródła: Pediatrics 2025 · Dermatology Times, listopad 2025</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 18 · LISTA KONTROLNA</p><h3>Sygnały, że skóra nie jest gotowa na zaawansowany zabieg</h3><p class="sub">Zanim zaczniesz stymulować, oceń. Zanim zwiększysz intensywność, odbuduj.</p></div></div>
+  <ul class="pts">
+    <li>Pieczenie po neutralnym kremie lub wodzie</li>
+    <li>Widoczne zaczerwienienie, rumień, skóra „błyszcząca i napięta”</li>
+    <li>Łuszczenie bez złuszczania</li>
+    <li>Nowe wypryski lub grudki po wprowadzeniu produktu</li>
+    <li>Retinoid lub kwas rozpoczęty mniej niż 7 dni temu albo nadużywany</li>
+    <li>Niedawne oparzenie słoneczne, depilacja woskiem, laser lub peeling</li>
+    <li>Klientka mówi: „ostatnio wszystko mnie piecze”</li>
+    <li>Szara, odwodniona skóra mimo bogatych kremów</li>
+  </ul>
+  <div class="box"><b>2 sygnały lub więcej → najpierw protokół odbudowujący (2–6 tygodni).</b></div>
+  <p class="tk">Dwa sygnały lub więcej: najpierw odbuduj.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 19</p><h3>Zestaw przygotowawczy przed zabiegiem</h3><p class="sub">Odbudowuj i nawilżaj przez 2–4 tygodnie przed każdym intensywnym zabiegiem, a potem kontynuuj w gabinecie.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">1 · Ukojenie i odbudowa</p><h4>Barrier Restore Serum</h4><p>Centella 6% · niacynamid 1% · Boswellia · szałwia muszkatołowa: mniej zaczerwienień, mocniejsza bariera</p></div>
+    <div><p class="tag">2 · Inteligentne nawilżenie</p><h4>Active Hydrator Complex Total Moisturizer</h4><p>Humektanty uwalniane stopniowo · wersja do skóry normalnej i suchej lub bardzo suchej</p></div>
+    <div><p class="tag">3 · Uzupełnienie lipidów</p><h4>24 Moist &amp; Glow Serum</h4><p>Olej Calophyllum 15% · fosfolipidy 6%: bogaty, długotrwały komfort i blask</p></div>
+    <div><p class="tag">4 · Codzienna ochrona</p><h4>SPF 50</h4><p>UVA/UVB codziennie, cały rok · M-Prevent Soft Clear SPF 50 dla skóry skłonnej do przebarwień</p></div>
+  </div>
+  <div class="box"><b>Następnie w gabinecie:</b> protokół Skin Restoration &amp; Multi-Layer Moisture Infusion, w razie potrzeby co tydzień.<br>Oczyszczanie + Pre-Peel → Bio Ultra Calm → Recovery Mask 10 min → krem nawilżający + 24 Moist &amp; Glow → Barrier Restore → Perfect Hydra → SPF</div>
+  <p class="tk">Każdy zabieg zaczyna się od zestawu przygotowawczego i zabiegu odbudowującego.</p>
+</article>
+</section>
+<section class="ch" id="r4">
+<div class="chh"><span class="num">04</span><div><p class="eyebrow">Rozdział 4</p><h2>Estetyka regeneracyjna</h2></div></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 21</p><h3>Od korygowania do regeneracji</h3><p class="sub">Narzędzia regeneracyjne wysyłają sygnały; nie dodają objętości.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">1 · Lekarz / placówka z licencją</p><h4>Iniekcje</h4><ul class="pts"><li>Polinukleotydy (PN) i PDRN</li><li>PRP / PRF</li><li>Biostymulatory</li><li>Iniekcje egzosomów (niezatwierdzone jako takie w UE i USA)</li></ul></div>
+    <div><p class="tag">2 · Kontrolowane uszkodzenie → naprawa</p><h4>Urządzenia</h4><ul class="pts"><li>Mikronakłuwanie / nanonakłuwanie</li><li>Mikronakłuwanie RF</li><li>Lasery frakcyjne</li><li>Fotobiomodulacja LED</li></ul></div>
+    <div><p class="tag">3 · Codzienne narzędzie kosmetologa</p><h4>Preparaty miejscowe</h4><ul class="pts"><li>Peptydy sygnałowe i miedziowe</li><li>Pęcherzyki pochodzenia roślinnego lub bakteryjnego</li><li>Substancje działające podobnie do czynników wzrostu</li><li>Wsparcie bariery i nawilżenia</li></ul></div>
+  </div>
+  <p class="tk">Twoja rola w regeneracji: przygotować, wspierać, utrzymywać.</p>
+  <p class="src">Źródła: komunikat bezpieczeństwa FDA 2019 · Rozporządzenie UE 1223/2009, załącznik II/416</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 22</p><h3>Egzosomy 101: nie wszystkie „egzosomy” są takie same</h3><p class="sub">Źródło decyduje o nauce, bezpieczeństwie i legalności.</p></div></div>
+  <div class="box">Egzosomy to pęcherzyki zewnątrzkomórkowe (EV) o wielkości ok. 30–150 nm, które przenoszą białka, lipidy i RNA między komórkami.</div>
+  <div class="fm">
+    <div><span><b>Pochodzenia ludzkiego</b> (komórki MSC: tkanka tłuszczowa, szpik, pępowina)<br>Najwięcej danych klinicznych · zakazane w kosmetykach w UE</span><span class="ev D">D</span></div>
+    <div><span><b>Pęcherzyki roślinne</b><br>Powszechne w kosmetykach · głównie dane laboratoryjne</span><span class="ev C">C</span></div>
+    <div><span><b>Pochodzenia bakteryjnego</b> (np. Lactobacillus)<br>Nowsze, związane z tematem mikrobiomu · wczesne dane</span><span class="ev C">C</span></div>
+    <div><span><b>„Exosome-like” / nośniki syntetyczne</b><br>Często liposomy pod nową nazwą · oceniaj jak system nośnikowy</span><span class="ev C">C</span></div>
+  </div>
+  <p class="src">Litera oznacza dowody i status przy stosowaniu miejscowym.</p>
+  <p class="tk">Zawsze pytaj: egzosomy z czego?</p>
+  <p class="src">Źródła: Rozporządzenie UE 1223/2009, załącznik II/416 · przegląd zakresowy, PMID 41931695</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 23</p><h3>Egzosomy: co pokazują dowody kliniczne w 2026 roku</h3><p class="sub">Obiecujące sygnały, małe badania, żadnego zatwierdzonego produktu.</p></div><span class="ev C">Dowody C</span></div>
+  <div class="stats">
+    <div><b>17</b><span>badań klinicznych z lat 2020–2025 w przeglądzie zakresowym: małe próby, krótka obserwacja</span></div>
+    <div><b>Głównie</b><span>po mikronakłuwaniu lub laserze, a nie jako samodzielny krem</span></div>
+    <div><b>0</b><span>produktów z egzosomami zatwierdzonych przez FDA (ostrzeżenia 2019–2020)</span></div>
+    <div><b>MISEV</b><span>kryteria jakości często nie są raportowane w badaniach (polski przegląd, 2025)</span></div>
+  </div>
+  <div class="cols">
+    <div><h4>Co pokazują małe badania</h4><ul class="pts"><li>Lepsze gojenie i mniej zaczerwienienia po zabiegach</li><li>Poprawa tekstury i zmarszczek w protokołach łączonych</li></ul></div>
+    <div><h4>Czego wciąż nie wiemy</h4><ul class="pts"><li>Które pęcherzyki, w jakiej dawce, jak trwałe w słoiczku</li><li>Czy przenikają przez nienaruszoną skórę</li><li>Jakie jest bezpieczeństwo długoterminowe</li></ul></div>
+  </div>
+  <p class="tk">Ekscytujące, ale to jeszcze nie fundament protokołu.</p>
+  <p class="src">Źródła: przegląd zakresowy, PMID 41931695 · Domaszewska-Szostek i wsp., 2025 · FDA 2019 · Stack i wsp., Aesthet Surg J 2026</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 24</p><h3>Peptydy sygnałowe: cisi regeneratorzy</h3><p class="sub">Peptyd miedziowy GHK-Cu ma najdłuższą historię badań.</p></div><span class="ev B">Dowody B</span></div>
+  <div class="stats">
+    <div><b>1973</b><span>GHK-Cu wyizolowany z ludzkiego osocza; jego poziom spada z wiekiem</span></div>
+    <div><b>71</b><span>kobiet, 12 tygodni stosowania kremu do twarzy: poprawa gęstości, wiotkości i drobnych linii</span></div>
+    <div><b>4</b><span>rodziny peptydów: sygnałowe, nośnikowe (Cu), modulujące neuroprzekaźniki, hamujące enzymy</span></div>
+  </div>
+  <div class="cols">
+    <div><img src="img/image12.jpg" alt="Multi Peptides Lifting Serum"><h4>Multi Peptides Lifting Serum</h4><p>Copper Tripeptide-1 · Hexapeptide-9 · Palmitoyl Tripeptide-5 · Acetyl Octapeptide-3</p></div>
+    <div><img src="img/image13.jpg" alt="Firming Serum"><h4>Firming Serum</h4><p>Acetyl Hexapeptide-8 8% · Hexapeptide-9 1,8% · kwas hialuronowy</p></div>
+    <div><img src="img/image14.jpg" alt="Ultimate Wrinkle Repair"><h4>Ultimate Wrinkle Repair</h4><p>Acetyl Hexapeptide-8 7% · Palmitoyl Tripeptide-38 5% · Palmitoyl Tetrapeptide-7 1,5%</p></div>
+  </div>
+  <p class="tk">Peptydy to codzienne narzędzie regeneracyjne kosmetologa.</p>
+  <p class="src">Źródła: Pickart &amp; Margolina, IJMS 2018</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 25</p><h3>Twoja rola w ścieżce regeneracyjnej</h3><p class="sub">Przygotuj, działaj, wspieraj, utrzymuj.</p></div></div>
+  <ol class="steps">
+    <li><span><b>Przygotuj.</b> 2–4 tygodnie przygotowania bariery i przebarwień</span></li>
+    <li><span><b>Działaj.</b> Mocny zabieg, na przykład mikronakłuwanie, w oknie naprawczym skóry</span></li>
+    <li><span><b>Wspieraj.</b> Spokojna regeneracja, bez substancji drażniących</span></li>
+    <li><span><b>Utrzymuj.</b> Peptydy w domu, SPF, delikatna odnowa</span></li>
+  </ol>
+  <p class="tk">Prowadź całą ścieżkę wokół zabiegu.</p>
+</article>
+</section>
+
+<section class="ch" id="r5">
+<div class="chh"><span class="num">05</span><div><p class="eyebrow">Rozdział 5</p><h2>Innowacje składnikowe 2027</h2></div><img src="img/image15.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 27</p><h3>Radar składników 2027</h3><p class="sub">Sześć składników, które warto znać, z uczciwą oceną dowodów.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">Dowody A/B</p><h4>Kwas traneksamowy</h4><p>Wycisza sygnały zapalne, które aktywują melanocyty</p><p class="src">U nas: Mandarin i Bright Peeling, B White Cream</p></div>
+    <div><p class="tag">Dowody B</p><h4>Bakuchiol</h4><p>Działa na geny podobnie jak retinoidy, jest lepiej tolerowany</p><p class="src">U nas: Timeless Serum</p></div>
+    <div><p class="tag">Dowody B</p><h4>Peptydy miedziowe i sygnałowe</h4><p>Sygnały wspierające kolagen</p><p class="src">U nas: Multi Peptides Lifting</p></div>
+    <div><p class="tag">Dowody A/B</p><h4>Niacynamid</h4><p>Wzmacnia barierę, wycisza zaczerwienienie, pomaga wyrównać koloryt</p><p class="src">U nas: Barrier Restore, Mandarin, Mango i ACN Balance</p></div>
+    <div><p class="tag">Dowody B</p><h4>PHA i kwas laktobionowy</h4><p>Odnowa przy wysokiej tolerancji i z nawilżeniem</p><p class="src">U nas: Fresh i Multi Acid Peeling</p></div>
+    <div><p class="tag">Dowody C</p><h4>Ergotioneina</h4><p>Antyoksydant, który gromadzi się w mitochondriach</p><p class="src">U nas: Mandarin Peeling, B White Cream</p></div>
+  </div>
+  <p class="tk">Dobieraj składniki według dowodów i potrzeb skóry; wszystkie sześć znajdziesz w naszej ofercie.</p>
+  <p class="src">Źródła: Calacattawi i wsp., J Dermatol Treat 2024 · Dhaliwal i wsp., BJD 2019 · Pickart &amp; Margolina, IJMS 2018 · Boo, Antioxidants 2021 · CCID 2024</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 28</p><h3>Kwas traneksamowy: ze szpitala do pielęgnacji przebarwień</h3><p class="sub">Skuteczny w melasmie podawany doustnie, w iniekcjach i miejscowo.</p></div><span class="ev A">Dowody A</span></div>
+  <ul class="pts">
+    <li><b>Mechanizm:</b> ogranicza zależne od plazminy sygnały zapalne, które aktywują melanocyty</li>
+    <li><b>Metaanaliza badań z randomizacją (2024):</b> wskaźnik MASI spadał przy TXA doustnym, w iniekcjach i miejscowym; doustny działa najsilniej, miejscowy jest najlepiej tolerowany</li>
+    <li><b>Laser + miejscowy TXA:</b> metaanaliza z 2023 r. – lepszy efekt niż sam laser w opornej melasmie</li>
+  </ul>
+  <div class="box"><b>W naszej ofercie:</b> Bright Peeling (TXA 10%), Mandarin Peeling (TXA 4%), B White Cream (TXA 10%)</div>
+  <p class="tk">TXA to poważne narzędzie na przebarwienia, jeśli stosuje się je miejscowo i cierpliwie.</p>
+  <p class="src">Źródła: Calacattawi i wsp., J Dermatol Treat 2024 · Lasers Med Sci 2023</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 29</p><h3>Siła retinoidu, lepsza tolerancja</h3><p class="sub">W 12-tygodniowym badaniu z randomizacją bakuchiol dorównał retinolowi w redukcji zmarszczek i przebarwień.</p></div><span class="ev B">Dowody B</span></div>
+  <div class="stats">
+    <div><b>44</b><span>dorosłych, randomizacja, podwójnie ślepa próba, 12 tygodni</span></div>
+    <div><b>0,5%</b><span>bakuchiol 2 razy dziennie kontra retinol 0,5% raz dziennie</span></div>
+    <div><b>=</b><span>podobna redukcja powierzchni zmarszczek i przebarwień</span></div>
+    <div><b>Mniej</b><span>łuszczenia i pieczenia przy bakuchiolu</span></div>
+  </div>
+  <img class="fig" src="img/image16.jpg" alt="Opakowania Timeless Serum + Retinyl Linoleate">
+  <div class="box"><b>Timeless Serum + Retinyl Linoleate</b><br>Retinyl linoleate · bakuchiol 0,4% · kwas tioktowy 10% · tokoferol · Curcuma longa · kwas glikolowy (INCI)<br>Nie stosować w ciąży i podczas karmienia piersią · przy łączeniu produktów wlicz kwas glikolowy.</div>
+  <p class="tk">Łagodne strategie retinoidowe poszerzają grono klientek.</p>
+  <p class="src">Źródła: Dhaliwal i wsp., BJD 2019</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 30</p><h3>Ergotioneina i troska o mitochondria</h3><p class="sub">Sprytny antyoksydant, na razie głównie z dowodami laboratoryjnymi.</p></div><span class="ev C">Dowody C</span></div>
+  <ol class="steps">
+    <li><span><b>Transportowana przez OCTN-1.</b> Gromadzi się w mitochondriach i jądrze komórki</span></li>
+    <li><span><b>Ochrona przed UV w komórkach i u myszy.</b> Szlak PI3K/AKT/Nrf2 (2024)</span></li>
+    <li><span><b>Dane o stosowaniu miejscowym u ludzi.</b> Wciąż ograniczone, stąd klasa C</span></li>
+  </ol>
+  <div class="box"><b>Gdzie ma sens:</b> w połączeniach, np. Mandarin Peeling (ergotioneina + TXA + niacynamid + lukrecja)</div>
+  <p class="tk">Obiecujący pomocnik, a nie główny bohater obietnic.</p>
+  <p class="src">Źródła: CCID 2024</p>
+</article>
+</section>
+
+<section class="ch" id="r6">
+<div class="chh"><span class="num">06</span><div><p class="eyebrow">Rozdział 6 · Hype kontra nauka</p><h2>Nie każdy trend jest przełomem</h2></div><img src="img/image17.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 33</p><h3>Fakt czy mit? Szybka runda</h3></div></div>
+  <div class="fm">
+    <div><span>1. Wyższe stężenie zawsze daje lepszy efekt</span><span class="ev D">MIT</span></div>
+    <div><span>2. Filtr przeciwsłoneczny ma znaczenie także podczas polskiej czy litewskiej zimy</span><span class="ev A">FAKT</span></div>
+    <div><span>3. Krem z kolagenem uzupełnia utracony kolagen</span><span class="ev D">MIT</span></div>
+    <div><span>4. Egzosomy z ludzkich komórek macierzystych można sprzedawać w UE jako kosmetyki</span><span class="ev D">MIT</span></div>
+    <div><span>5. Odbudowa bariery może obniżyć markery stanu zapalnego</span><span class="ev A">FAKT</span></div>
+  </div>
+  <p class="src">Źródła: Rozporządzenie UE 1223/2009, załącznik II/416 · Ye i wsp., JEADV 2019 · Hughes i wsp., Ann Intern Med 2013</p>
+</article>
+</section>
+<section class="ch" id="r7">
+<div class="chh"><span class="num">07</span><div><p class="eyebrow">Rozdział 7 · Metoda Dermalosophy</p><h2>Leczymy skórę, nie trend</h2></div><img src="img/image18.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 35</p><h3>Przygotuj – Wykonaj zabieg – Regeneruj – Utrzymuj – Personalizuj</h3><p class="sub">Jedna metoda dla każdej skóry, dopasowywana przy każdej wizycie.</p></div></div>
+  <ol class="steps">
+    <li><span><b>Przygotuj.</b> Zdiagnozuj, odbuduj barierę, odstaw to, co drażni</span></li>
+    <li><span><b>Wykonaj zabieg.</b> Profesjonalny peeling lub urządzenie, na poziomie dzisiejszej tolerancji skóry</span></li>
+    <li><span><b>Regeneruj.</b> Ukój, nawilż, chroń</span></li>
+    <li><span><b>Utrzymuj.</b> Plan domowy mówiący tym samym językiem co gabinet</span></li>
+    <li><span><b>Personalizuj.</b> Nowa mapa skóry co 6–8 tygodni i korekta planu</span></li>
+  </ol>
+  <p class="tk">Jedna metoda, powtarzana i dopasowywana.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 36</p><h3>Kolekcja serum GLOW 2026</h3><p class="sub">Siedem serum, po jednym na każdą potrzebę skóry, w wersji domowej i gabinetowej.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">Ukojenie i odbudowa</p><h4>Barrier Restore</h4><p>Centella 6% · niacynamid · Boswellia</p></div>
+    <div><p class="tag">Nawilżenie</p><h4>Perfect Hydra</h4><p>Aminokwasy kolagenu · trehaloza · HA</p></div>
+    <div><p class="tag">Delikatna odnowa</p><h4>Timeless + Retinyl Linoleate</h4><p>Retinyl linoleate · bakuchiol · kwas tioktowy</p></div>
+    <div><p class="tag">Blask i tekstura</p><h4>Radiant Multi Acids</h4><p>Glikolowy 10% · migdałowy · mlekowy · salicylowy</p></div>
+    <div><p class="tag">Ujędrnienie i naprawa</p><h4>Multi Peptides Lifting</h4><p>Copper Tripeptide-1 · 4 peptydy</p></div>
+    <div><p class="tag">Lifting i kontur</p><h4>Firming</h4><p>Acetyl Hexapeptide-8 8% · Hexapeptide-9</p></div>
+    <div><p class="tag">Równowaga</p><h4>ACN Recover (skóra tłusta)</h4><p>Kwas poliglutaminowy 8% · rokitnik · kwas ferulowy</p></div>
+  </div>
+  <div class="box">Wszystkie dostępne w pojemności domowej 30 ml i gabinetowej 120 ml.</div>
+  <p class="tk">To samo serum w gabinecie i w domu = jeden plan.</p>
+</article>
+
+<article class="s">
+  <p class="n">SLAJD 37 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image11.jpg" alt="Barrier Restore Serum"><div>
+    <div><h3>Barrier Restore Serum</h3><p class="sub">Ukojenie i odbudowa dla skóry wrażliwej, reaktywnej lub po zabiegach.</p></div>
+    <div class="chips"><span>Wrażliwa</span><span>Zaczerwienienie</span><span>Po zabiegach</span><span>Każdy typ skóry</span></div>
+    <dl class="act">
+      <dt>6%</dt><dd>Centella asiatica <span>– koi, wspiera naprawę i barierę</span></dd>
+      <dt>1%</dt><dd>Niacynamid <span>– wzmacnia barierę, zmniejsza zaczerwienienie</span></dd>
+      <dt>3%</dt><dd>Kwas gamma-poliglutaminowy <span>– wiąże wodę i wspiera nawilżenie</span></dd>
+      <dt>3% + 0,55%</dt><dd>Luteolina · Boswellia <span>– wsparcie antyoksydacyjne i przeciwzapalne</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Bazowe serum każdej fazy odbudowy · po peelingach nakładaj pod Firming lub Perfect Hydra</div><div><b>W domu</b>Rano i/lub wieczorem na oczyszczoną skórę · codziennie przy skórze wrażliwej lub podrażnionej</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 38 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image19.jpg" alt="Perfect Hydra Serum"><div>
+    <div><h3>Perfect Hydra Serum</h3><p class="sub">Głębokie nawilżenie dla każdego typu skóry.</p></div>
+    <div class="chips"><span>Odwodniona</span><span>Szara, bez blasku</span><span>Każdy typ skóry</span></div>
+    <dl class="act">
+      <dt>4%</dt><dd>Aloes <span>– koi i nawilża</span></dd>
+      <dt>3,4%</dt><dd>Hydrolizowany kolagen <span>– wspiera elastyczność i teksturę</span></dd>
+      <dt>3%</dt><dd>Trehaloza <span>– chroni komórki przed odwodnieniem</span></dd>
+      <dt>2%</dt><dd>Kwas hialuronowy + Sodium PCA <span>– wiąże wodę i utrzymuje równowagę nawilżenia</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Ostatnia warstwa nawilżająca w protokole Glass Skin i w protokołach odbudowujących</div><div><b>W domu</b>Dwa razy dziennie przed kremem · łączy się z każdym serum GLOW</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 39 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image20.jpg" alt="Timeless Serum + Retinyl Linoleate"><div>
+    <div><h3>Timeless Serum + Retinyl Linoleate</h3><p class="sub">Delikatna odnowa dla skóry dojrzałej i wrażliwej.</p></div>
+    <div class="chips"><span>Drobne linie</span><span>Tekstura</span><span>Skóra dojrzała</span><span>Nie toleruje retinolu</span></div>
+    <dl class="act">
+      <dt>10%</dt><dd>Kwas tioktowy <span>– silny antyoksydant, pomaga wyrównać koloryt</span></dd>
+      <dt>6%</dt><dd>Aloe arborescens <span>– kojąca, nawilżająca baza</span></dd>
+      <dt>0,4%</dt><dd>Bakuchiol <span>– działanie podobne do retinolu przy wysokiej tolerancji</span></dd>
+      <dt>0,05%</dt><dd>Retinyl linoleate + witamina E 1% <span>– łagodny ester witaminy A z ochroną antyoksydacyjną</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Można nakładać warstwowo w Glass Skin · przerwa 4–6 dni przed protokołami peelingowymi</div><div><b>W domu</b>Wieczorem, wprowadzaj stopniowo metodą modułową · w dzień SPF · nie w ciąży i podczas karmienia piersią</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 40 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image21.jpg" alt="Radiant Serum with Multi Acids"><div>
+    <div><h3>Radiant Serum with Multi Acids</h3><p class="sub">Blask i tekstura dzięki kompleksowi kwasów.</p></div>
+    <div class="chips"><span>Szara, bez blasku</span><span>Nierówny koloryt</span><span>Rozszerzone pory</span><span>Skłonna do niedoskonałości</span></div>
+    <dl class="act">
+      <dt>10%</dt><dd>Kwas glikolowy <span>– przyspiesza odnowę, wygładza teksturę</span></dd>
+      <dt>5% + 5%</dt><dd>Kwas migdałowy + mlekowy <span>– łagodniejsza odnowa, nawilżenie i równy koloryt</span></dd>
+      <dt>1,5%</dt><dd>Kwas salicylowy <span>– oczyszcza pory, redukuje zaskórniki</span></dd>
+      <dt>4% · 1%</dt><dd>Tamaryndowiec · kwiat lotosu <span>– nawilżenie i wsparcie antyoksydacyjne</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Warstwa w Glass Skin · booster blasku przed ważnym wyjściem</div><div><b>W domu</b>Wieczorem na czystą, suchą skórę · omijaj okolice oczu · w dzień SPF · policz kwasy w całej rutynie</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 41 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image12.jpg" alt="Multi Peptides Lifting Serum"><div>
+    <div><h3>Multi Peptides Lifting Serum</h3><p class="sub">Ujędrnienie i naprawa z 4 peptydami prokolagenowymi.</p></div>
+    <div class="chips"><span>Utrata jędrności</span><span>Zmarszczki mimiczne</span><span>Regeneracja po zabiegach</span></div>
+    <dl class="act">
+      <dt>3%</dt><dd>Hexapeptide-9 <span>– wspiera kolagen i elastynę</span></dd>
+      <dt>3%</dt><dd>Acetyl Octapeptide-3 <span>– wygładza zmarszczki mimiczne</span></dd>
+      <dt>3%</dt><dd>Palmitoyl Tripeptide-5 <span>– sygnał wspierający kolagen</span></dd>
+      <dt>0,2%</dt><dd>Copper Tripeptide-1 <span>– wspiera naprawę i regenerację</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Zakończenie protokołu Skin Longevity · faza regeneracji po peelingach i nakłuwaniu, jeśli pozwala na to protokół</div><div><b>W domu</b>Rano i/lub wieczorem przed kremem · wieczorem w parze z Timeless</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 42 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image13.jpg" alt="Firming Serum"><div>
+    <div><h3>Firming Serum</h3><p class="sub">Lifting i kontur, także w profilaktyce pre-aging.</p></div>
+    <div class="chips"><span>Zmęczona skóra</span><span>Opadający owal</span><span>Pre-aging</span><span>Skóra młoda i dojrzała</span></div>
+    <dl class="act">
+      <dt>8%</dt><dd>Acetyl Hexapeptide-8 <span>– wygładza dynamiczne zmarszczki mimiczne</span></dd>
+      <dt>5%</dt><dd>Oczar wirginijski <span>– koi i zwęża pory</span></dd>
+      <dt>1,8%</dt><dd>Hexapeptide-9 <span>– elastyczność i struktura</span></dd>
+      <dt>1,8% · 2%</dt><dd>Kwas hialuronowy · olej jojoba <span>– wypełnienie i komfort bariery</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Zabiegi Skin Longevity i pre-aging · warstwa wykańczająca po peelingach profesjonalnych</div><div><b>W domu</b>Rano i/lub wieczorem, ruchami ku górze · łączy się z serum nawilżającymi i anti-aging</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 43 · SERUM GLOW · 30 ml dom · 120 ml gabinet</p>
+  <div class="prod"><img src="img/image22.jpg" alt="ACN Recover Serum for Oily Skin"><div>
+    <div><h3>ACN Recover Serum for Oily Skin</h3><p class="sub">Równowaga dla skóry tłustej, skłonnej do niedoskonałości.</p></div>
+    <div class="chips"><span>Skóra tłusta</span><span>Skłonna do niedoskonałości</span><span>Zaczerwienienie</span><span>Podtrzymanie efektów</span></div>
+    <dl class="act">
+      <dt>8%</dt><dd>Kwas poliglutaminowy <span>– nawilżenie bez obciążenia</span></dd>
+      <dt>7,5%</dt><dd>Olej z nasion słonecznika <span>– kwas linolowy dla bariery</span></dd>
+      <dt>3% + 3%</dt><dd>Olej z rokitnika + zielona herbata <span>– kojące antyoksydanty</span></dd>
+      <dt>1%</dt><dd>Kwas ferulowy <span>– ochrona antyoksydacyjna</span></dd>
+    </dl>
+    <div class="two"><div><b>W gabinecie</b>Zakończenie protokołów trądzikowych po ACN Balance lub Mango Peeling</div><div><b>W domu</b>Rano i/lub wieczorem, na całą twarz lub na strefy ze zmianami · razem z Barrier Restore</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 44</p><h3>Kolekcja peelingów profesjonalnych 2026</h3><p class="sub">Osiem peelingów pogrupowanych według potrzeb skóry, od łagodnych do intensywnych.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">Łagodne · blask</p><h4>Fresh</h4><p>PHA (glukonolakton) + migdałowy 4% + mięta</p><h4>Multi Acid</h4><p>laktobionowy + glikolowy + mlekowy + jabłkowy + PHA</p></div>
+    <div><p class="tag">Przebarwienia · koloryt</p><h4>Mandarin</h4><p>TXA 4% + ergotioneina 5% + niacynamid 4% + lukrecja</p><h4>Bright</h4><p>TXA 10% + kwas elagowy 20% + fenyloetylorezorcynol</p></div>
+    <div><p class="tag">Skóra tłusta i trądzikowa</p><h4>Mango</h4><p>salicylowy + azelainowy + niacynamid 5%</p><h4>ACN Balance</h4><p>adypinowy 10% + niacynamid 5% + salicylowy</p><h4>ACN Peel</h4><p>Salix nigra 30% + sebacynowy 4% (miejscowo)</p></div>
+    <div><p class="tag">Intensywny anti-aging</p><h4>Professional Peeling 12% / Forte 16%</h4><p>kwas glikolowy + dimetylometoksychromanol 8%</p></div>
+  </div>
+  <p class="tk">Peeling wybieraj z mapy skóry, a nie z menu.</p>
+</article>
+
+<article class="s">
+  <p class="n">SLAJD 45 · PEELING PROFESJONALNY · nr 4608 · 120 ml</p>
+  <div class="prod"><img src="img/image23.jpg" alt="Fresh Peeling"><div>
+    <div><h3>Fresh Peeling</h3><p class="sub">Łagodna odnowa z PHA · każdy typ skóry, nawet bardzo wrażliwa.</p></div>
+    <div class="chips"><span>Każdy typ skóry</span><span>Szara, bez blasku</span><span>Nierówna tekstura</span><span>Rozszerzone pory</span></div>
+    <dl class="act">
+      <dt>5%</dt><dd>Ekstrakt z mięty <span>– świeże, chłodzące odczucie w trakcie i po zabiegu</span></dd>
+      <dt>4%</dt><dd>Kwas migdałowy <span>– stopniowa odnowa, mniej podrażnień niż po kwasie glikolowym</span></dd>
+      <dt>3%</dt><dd>Glukonolakton (PHA) <span>– łagodne, kontrolowane złuszczanie przy wysokiej tolerancji</span></dd>
+      <dt>1,7%</dt><dd>Ekstrakt z rumianku <span>– łagodzi zaczerwienienie i podrażnienie</span></dd>
+    </dl>
+    <div class="two"><div><b>Protokół</b>Glass Skin, co 3 tygodnie · bezpieczny pierwszy peeling dla nowej klientki</div><div><b>Wartość dla gabinetu</b>120 ml ≈ 30 zabiegów (3–5 ml na zabieg)</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 46 · PEELING PROFESJONALNY · nr 4609 · 120 ml</p>
+  <div class="prod"><img src="img/image24.jpg" alt="Mandarin Peeling"><div>
+    <div><h3>Mandarin Peeling</h3><p class="sub">Rozjaśnienie + anti-aging · koloryt, blask i długotrwałe nawilżenie.</p></div>
+    <div class="chips"><span>Przebarwienia</span><span>Nierówny koloryt</span><span>Skóra dojrzała</span><span>Szara, bez blasku</span></div>
+    <dl class="act">
+      <dt>5%</dt><dd>Korzeń lukrecji <span>– hamuje tyrozynazę, działa przeciwzapalnie</span></dd>
+      <dt>5%</dt><dd>Ergotioneina <span>– antyoksydant, mniej stresu oksydacyjnego po peelingu</span></dd>
+      <dt>5%</dt><dd>Kwas azelainowy <span>– równoważy i koi</span></dd>
+      <dt>4% + 4%</dt><dd>Niacynamid + kwas traneksamowy <span>– bariera, równy koloryt, mniej przebarwień pozapalnych</span></dd>
+    </dl>
+    <div class="two"><div><b>Protokół</b>Glass Skin i protokoły rozjaśniające, co 3 tygodnie</div><div><b>Wartość dla gabinetu</b>120 ml ≈ 30 zabiegów (3–5 ml na zabieg)</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 47 · PEELING PROFESJONALNY · nr 4611 · 120 ml</p>
+  <div class="prod"><img src="img/image25.jpg" alt="Multi Acid Peeling"><div>
+    <div><h3>Multi Acid Peeling</h3><p class="sub">Wielowarstwowa odnowa · gładsza, jędrniejsza, bardziej promienna skóra.</p></div>
+    <div class="chips"><span>Normalna / mieszana</span><span>Dojrzała</span><span>Szara, bez blasku</span><span>Uszkodzenia słoneczne</span></div>
+    <dl class="act">
+      <dt>16%</dt><dd>Kwas glikolowy <span>– szybka odnowa, wygładza drobne linie</span></dd>
+      <dt>2,8%</dt><dd>Kwas laktobionowy <span>– wiąże wodę, antyoksydant, mniej zaczerwienienia</span></dd>
+      <dt>3%</dt><dd>Glukonolakton (PHA) <span>– łagodne, kontrolowane złuszczanie</span></dd>
+      <dt>2% + 2%</dt><dd>Kwas jabłkowy + mlekowy <span>– odnowa z nawilżeniem</span></dd>
+    </dl>
+    <div class="two"><div><b>Protokół</b>Glass Skin, co 3 tygodnie · przy skórze tłustej zastąp go peelingiem Mango</div><div><b>Wartość dla gabinetu</b>120 ml ≈ 30 zabiegów (3–5 ml na zabieg)</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 48 · PEELING PROFESJONALNY · nr 4612 · 120 ml</p>
+  <div class="prod"><img src="img/image26.jpg" alt="Mango Skin Peeling"><div>
+    <div><h3>Mango Skin Peeling</h3><p class="sub">Głębokie oczyszczanie porów · skóra tłusta i trądzikowa.</p></div>
+    <div class="chips"><span>Tłusta</span><span>Mieszana</span><span>Trądzikowa</span><span>Rozszerzone pory</span></div>
+    <dl class="act">
+      <dt>20%</dt><dd>Kwas azelainowy <span>– równoważy sebum, ogranicza C. acnes, koi</span></dd>
+      <dt>5%</dt><dd>Niacynamid <span>– reguluje przetłuszczanie, wzmacnia barierę</span></dd>
+      <dt>2%</dt><dd>Kwas salicylowy <span>– rozpuszcza sebum i keratynę w porach</span></dd>
+      <dt>1,2%</dt><dd>Ekstrakt z chlorelli <span>– antyoksydacyjne wsparcie regeneracji</span></dd>
+    </dl>
+    <div class="two"><div><b>Protokół</b>Protokół trądziku zaskórnikowego z głębokim oczyszczaniem · wersja Glass Skin dla skóry tłustej</div><div><b>Wartość dla gabinetu</b>120 ml ≈ 30 zabiegów (3–5 ml na zabieg)</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 49 · PEELING PROFESJONALNY · nr 4621 · 50 ml</p>
+  <div class="prod"><img src="img/image27.jpg" alt="ACN Balance Peeling"><div>
+    <div><h3>ACN Balance Peeling</h3><p class="sub">Równowaga, nie tylko złuszczanie · skóra tłusta ze zmianami lub bez.</p></div>
+    <div class="chips"><span>Skóra tłusta</span><span>Aktywny trądzik</span><span>Nadmierny połysk</span><span>Ślady po wypryskach</span></div>
+    <dl class="act">
+      <dt>10%</dt><dd>Kwas adypinowy <span>– reguluje sebum, wspiera równowagę mikrobiomu</span></dd>
+      <dt>10%</dt><dd>Kwas azelainowy <span>– ogranicza C. acnes i stan zapalny</span></dd>
+      <dt>5% + 2%</dt><dd>Niacynamid + kwas salicylowy <span>– bariera, kontrola sebum, otwieranie zaskórników</span></dd>
+      <dt>1% + 1%</dt><dd>Drzewo herbaciane + kora wierzby białej <span>– działanie przeciwdrobnoustrojowe i kojące</span></dd>
+    </dl>
+    <div class="two"><div><b>Protokół</b>Protokoły trądziku zaskórnikowego i zapalnego, co 3 tygodnie</div><div><b>Wartość dla gabinetu</b>50 ml ≈ 50 zabiegów</div></div>
+  </div></div>
+</article>
+<article class="s">
+  <p class="n">SLAJD 50 · PEELING PROFESJONALNY · nr 4625 · 50 ml</p>
+  <div class="prod"><img src="img/image28.jpg" alt="Bright Peeling"><div>
+    <div><h3>Bright Peeling</h3><p class="sub">Intensywne rozjaśnianie · uporczywe przebarwienia.</p></div>
+    <div class="chips"><span>Uporczywe przebarwienia</span><span>Plamy posłoneczne</span><span>Łagodna melasma</span><span>Ślady po wypryskach</span></div>
+    <dl class="act">
+      <dt>20%</dt><dd>Kwas elagowy <span>– hamuje tyrozynazę, antyoksydant</span></dd>
+      <dt>10%</dt><dd>Kwas traneksamowy <span>– wycisza sygnały aktywujące melanocyty, mniej przebarwień pozapalnych (PIH)</span></dd>
+      <dt>5% + 2%</dt><dd>Kwas hydroksycynamonowy + sebacynowy <span>– antyoksydant, mniejszy stan zapalny</span></dd>
+      <dt>1% + 1%</dt><dd>Fenyloetylorezorcynol + gotu kola <span>– wieloetapowa kontrola melaniny, naprawa bariery</span></dd>
+    </dl>
+    <div class="two"><div><b>Protokół</b>Protokół rozjaśniający razem z Mandarin, co 3 tygodnie · 6 dni wcześniej odstaw silne domowe substancje aktywne</div><div><b>Wartość dla gabinetu</b>50 ml ≈ 50 zabiegów</div></div>
+  </div></div>
+</article>
+
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 51</p><h3>Dwa protokoły autorskie</h3><p class="sub">Skin Longevity i Glass Skin, co 3 tygodnie.</p></div></div>
+  <div class="cols">
+    <div><p class="tag">Co 3 tygodnie</p><h4>Skin Longevity</h4><p>Skóra szara, zmęczona, szorstka · ze zmarszczkami lub bez</p>
+      <ol class="pts"><li>Oczyszczanie · maska polerująca · Pre-Peel</li><li>Professional Peeling + głębokie oczyszczanie</li><li>Bio Ultra Calm · Recovery Mask 10 min</li><li>Żel hialuronowo-peptydowy · Serum 24</li><li>Opcjonalnie czerwone światło 20 min</li><li>Serum Multi Peptides + Firming · SPF 50</li></ol></div>
+    <div><p class="tag">Co 2–3 tygodnie</p><h4>Glass Skin</h4><p>Skóra dojrzała lub młoda, bez blasku · booster promienności, krótki zabieg</p>
+      <ol class="pts"><li>Oczyszczanie · Pre-Peel · maska polerująca</li><li>Wybierz 3: Fresh · Mandarin · Multi Acid (lub Mango)</li><li>Przetrzyj po 4 minutach</li><li>Opcjonalnie LED / elektroporacja / RF (nieagresywne)</li><li>Do 3 serum GLOW nakładanych warstwowo</li><li>Krem nawilżający · SPF</li></ol></div>
+  </div>
+  <p class="tk">Metoda żyje w każdym protokole.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 52</p><h3>Protokół GLASS SKIN krok po kroku</h3><p class="sub">Booster blasku anti-aging dla skóry szarej, zmęczonej, dojrzałej, ze zmarszczkami lub bez · co 3 tygodnie.</p></div></div>
+  <div class="box"><b>Przed zabiegiem:</b> 4 dni wcześniej odstaw Timeless, Total Repair RX/Forte i Repair Liquid · podczas tego zabiegu nie stosuj w gabinecie innych kwasów.</div>
+  <div class="cols">
+    <div><p class="tag">Faza 1</p><h4>Oczyszczanie i przygotowanie</h4><p><b>1.</b> Pianka oczyszczająca do każdego typu skóry: cała twarz</p><p><b>2.</b> Gabinetowa maska polerująca: nałóż, wypoleruj, zostaw na 3–4 min, spłucz</p></div>
+    <div><p class="tag">Faza 2</p><h4>Peelingi – wybierz 3</h4><p><b>3.</b> Fresh Peeling: wmasuj niewielką ilość, nie spłukuj</p><p><b>4.</b> Mandarin Peeling: wmasuj niewielką ilość, nie spłukuj</p><p><b>5.</b> Multi Acid Peeling albo Mango przy skórze tłustej</p><p>→ Po 4 minutach przetrzyj skórę gazą nasączoną wodą</p></div>
+    <div><p class="tag">Faza 3</p><h4>Serum i wykończenie</h4><p><b>6.</b> Do 3 serum GLOW w dowolnej kolejności; każde musi się wchłonąć przed kolejnym</p><p><b>7.</b> Krem nawilżający do skóry normalnej i suchej (gabinetowy 200 ml)</p><p><b>8.</b> Filtr przeciwsłoneczny według potrzeb</p></div>
+  </div>
+  <p class="tk">Trzy peelingi, trzy serum, jeden blask: co trzy tygodnie.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 53</p><h3>Metoda modułowa: personalizacja w domu</h3><p class="sub">Gdy skóra się przyzwyczai, zwiększ intensywność i przejdź o etap wyżej.</p></div></div>
+  <div class="fm">
+    <div><span><b>Etap A</b> · rozcieńczone 1:1 · co drugi wieczór</span></div>
+    <div><span><b>Etap B</b> · rozcieńczone 1:1 · każdego wieczoru</span></div>
+    <div><span><b>Etap C</b> · nierozcieńczone · co drugi wieczór</span></div>
+    <div><span><b>Etap D</b> · nierozcieńczone · każdego wieczoru</span></div>
+  </div>
+  <div class="box">Przejdź wyżej po 7 dniach bez zaczerwienienia, łuszczenia i podrażnienia · cofnij się o etap przy pierwszym objawie podrażnienia.</div>
+  <p class="tk">Ten sam produkt, cztery poziomy intensywności.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 54 · PRZYPADEK HIPOTETYCZNY</p><h3>Przypadek 1: 52 lata, perimenopauza, sześć substancji aktywnych</h3><p class="sub">Wybierz plan. Ilustracja, nie prawdziwa klientka.</p></div></div>
+  <div class="prod"><img src="img/image29.png" alt="Ilustracja klientki z zaczerwienieniem policzków"><div>
+    <ul class="pts"><li>Klientka, 52 lata, perimenopauza</li><li>Stosuje retinol, witaminę C, tonik z AHA, serum z BHA, płatki złuszczające i serum „z egzosomami”</li><li>Skóra cienka, sucha, piekąca; zaczerwienienie na policzkach</li><li>Diagnoza: bariera 1/5 · stan zapalny 2/5 · jędrność 2/5</li></ul>
+    <div class="fm">
+      <div><span><b>A.</b> Professional Peeling Forte od razu, bo klientka chce jędrności</span></div>
+      <div><span><b>B.</b> 4 tygodnie odbudowy: odstawić 5 substancji aktywnych; Barrier Restore, Serum 24, Bio Ultra Calm, SPF → potem Skin Longevity co 3 tygodnie + Timeless metodą modułową + Multi Peptides</span></div>
+      <div><span><b>C.</b> Dodać mocniejszy retinoid, żeby „przełamać” skórę</span></div>
+    </div>
+    <div class="box"><b>Odpowiedź: B.</b> Najpierw odbuduj, potem delikatnie stymuluj. Ponowna diagnoza w 6. tygodniu.</div>
+  </div></div>
+  <p class="tk">Mniej produktów, lepszy plan.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 55 · PRZYPADEK HIPOTETYCZNY</p><h3>Przypadek 2: 34 lata, profilaktyka i pierwsze przebarwienia</h3><p class="sub">Wybierz plan. Ilustracja, nie prawdziwa klientka.</p></div></div>
+  <div class="prod"><img src="img/image30.png" alt="Ilustracja młodej klientki z pierwszymi plamami posłonecznymi"><div>
+    <ul class="pts"><li>Klientka, 34 lata, mieszka w mieście, fototyp II wg Fitzpatricka</li><li>Zdrowa bariera, pierwsze plamy posłoneczne</li><li>SPF tylko na wakacjach</li><li>Chce blasku i profilaktyki</li></ul>
+    <div class="fm">
+      <div><span><b>A.</b> Podejście „odnowa skóry”: mocna rutyna domowa, żeby „zacząć wcześnie” i rozpuścić melaninę</span></div>
+      <div><span><b>B.</b> Zintegrowane podejście do przebarwień i profilaktyki: codzienny SPF przez cały rok · Glass Skin co 3 tygodnie · w domu Radiant + Barrier Restore · spersonalizowane zabiegi rozjaśniające</span></div>
+      <div><span><b>C.</b> Bright Peeling na pierwszej wizycie, bez rutyny domowej</span></div>
+    </div>
+    <div class="box"><b>Odpowiedź: B.</b> Profilaktyka to konsekwencja: SPF, delikatna odnowa, wsparcie bariery. Bright Peeling później, jeśli plamy się utrzymają.</div>
+  </div></div>
+  <p class="tk">Profilaktyka to konsekwencja, a nie intensywność.</p>
+  <p class="src">Źródła: Hughes i wsp., Ann Intern Med 2013</p>
+</article>
+</section>
+<section class="ch" id="r8">
+<div class="chh"><span class="num">08</span><div><p class="eyebrow">Rozdział 8</p><h2>Zabiegi łączone: gabinet i dom</h2></div><img src="img/image31.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 58</p><h3>Każde połączenie to oś czasu</h3><p class="sub">Przygotuj → Wykonaj zabieg → Regeneruj → Utrzymuj</p></div></div>
+  <div class="cols">
+    <div><p class="tag">Tygodnie −3 do −1</p><h4>1 · Przygotuj</h4><p>Przygotowanie bariery i przebarwień, odstawienie tego, co drażni, codzienny SPF</p></div>
+    <div><p class="tag">Dzień 0</p><h4>2 · Wykonaj zabieg</h4><p>Urządzenie lub peeling o intensywności właściwej dla dzisiejszej skóry</p></div>
+    <div><p class="tag">Dni 1–14</p><h4>3 · Regeneruj</h4><p>Ukój, nawilż, chroń; bez kwasów i retinoidów</p></div>
+    <div><p class="tag">Tygodnie 3–12+</p><h4>4 · Utrzymuj</h4><p>Stopniowy powrót substancji aktywnych, plan domowy, ponowna ocena</p></div>
+  </div>
+  <p class="tk">O efektach decydują fazy wokół zabiegu.</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 59</p><h3>Matryca połączeń</h3><p class="sub">Przygotowanie, regeneracja i pielęgnacja domowa dla każdej technologii.</p></div></div>
+  <div class="tw"><table>
+    <tr><th>Technologia</th><th>Przygotowanie</th><th>Regeneracja (dni 1–7)</th><th>Pielęgnacja domowa</th><th>Ograniczenia / kto wykonuje</th></tr>
+    <tr><td><b>Powierzchowne peelingi chemiczne</b></td><td>Odstaw retinoidy i kwasy na 4–7 dni · sprawdź barierę</td><td>Bio Ultra Calm · Barrier Restore · SPF</td><td>Delikatna odnowa po pełnej regeneracji</td><td>Nie na podrażnioną skórę · fototypy IV–VI: uwaga na przebarwienia pozapalne</td></tr>
+    <tr><td><b>Mikronakłuwanie / nanonakłuwanie</b></td><td>Przygotowanie bariery i przebarwień 2–4 tyg.</td><td>Ukojenie, nawilżenie, bez substancji aktywnych przez 5–7 dni</td><td>Peptydy, nawilżenie, SPF</td><td>Tylko produkty dopuszczone do tego zabiegu · PL: kosmetologia / LT: sprawdź przepisy</td></tr>
+    <tr><td><b>Mikronakłuwanie RF</b></td><td>Jak wyżej + protokół urządzenia</td><td>Chłodzenie, odbudowa bariery przez 7–10 dni</td><td>Peptydy, SPF, powolny powrót do kwasów</td><td>Zależy od urządzenia · często lekarz</td></tr>
+    <tr><td><b>Fotobiomodulacja LED</b></td><td>Bez szczególnego przygotowania</td><td>Może wspierać regenerację tego samego dnia</td><td>–</td><td>Leki fotouczulające · stosuj instrukcję urządzenia</td></tr>
+    <tr><td><b>Elektroporacja / hydradermabrazja</b></td><td>Czysta, niepodrażniona skóra</td><td>Serum nawilżające</td><td>Kontynuacja w domu tej samej linii, która była wprowadzana w gabinecie</td><td>Nie przy aktywnym stanie zapalnym</td></tr>
+    <tr><td><b>Laser frakcyjny / IPL</b></td><td>Przygotowanie przebarwień, SPF przez 4 tyg.</td><td>Protokół lekarski, pielęgnacja bariery</td><td>Powrót do substancji aktywnych dopiero po zgodzie lekarza</td><td>Lekarz / placówka z licencją</td></tr>
+  </table></div>
+  <div class="box">Zawsze stosuj instrukcję użytkowania (IFU) urządzenia i produktu oraz lokalne przepisy.</div>
+  <p class="tk">Jedna matryca, każda technologia, cztery fazy.</p>
+  <p class="src">Źródła: stanowisko Ministerstwa Zdrowia RP (2025) · raport Litewskiej Rady ds. Konkurencji 2019</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 60</p><h3>Zasady przerw</h3><p class="sub">Szanuj okno naprawcze skóry przed zabiegiem i po nim.</p></div></div>
+  <div class="stats">
+    <div><b>4 dni</b><span>przed protokołem Glass Skin: odstaw Timeless, Total Repair RX/Forte, Repair Liquid</span></div>
+    <div><b>6 dni</b><span>przed protokołami trądzikowymi i rozjaśniającymi: odstaw silne domowe substancje aktywne, w tym White Booster</span></div>
+    <div><b>7 dni</b><span>przed mezoterapią, Professional Peeling Forte, ACN Peel, depilacją woskiem lub laserem: odstaw domowe substancje aktywne</span></div>
+    <div><b>6 miesięcy</b><span>po doustnej izotretynoinie, zanim zaczniesz aktywne produkty odnawiające</span></div>
+  </div>
+  <div class="box"><b>Po zabiegu:</b> wracaj do substancji aktywnych dopiero, gdy skóra jest spokojna · zacznij metodą modułową (rozcieńczone, co drugi wieczór).</div>
+  <p class="tk">Przerwa jest częścią zabiegu.</p>
+</article>
+</section>
+
+<section class="ch" id="r9">
+<div class="chh"><span class="num">09</span><div><p class="eyebrow">Rozdział 9 · Przyszłość sprzedaży w branży beauty</p><h2>Nie sprzedawaj kolejnego kremu. Zbuduj spersonalizowaną ścieżkę skóry</h2></div><img src="img/image32.jpg" alt=""></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 62</p><h3>12-miesięczna ścieżka skóry</h3><p class="sub">Sprzedawaj plan, a produkty pójdą za nim.</p></div></div>
+  <ol class="steps">
+    <li><span><b>Miesiąc 0.</b> Mapa skóry, zdjęcia, cele, oczekiwania</span></li>
+    <li><span><b>Miesiące 0–1.</b> Pakiet fazy odbudowy</span></li>
+    <li><span><b>Miesiące 1–3.</b> Seria zabiegów + plan domowy</span></li>
+    <li><span><b>Miesiące 3–6.</b> Utrzymanie · nowa mapa skóry · korekta</span></li>
+    <li><span><b>Miesiące 6–12.</b> Plan sezonowy: zimą bariera, latem przebarwienia</span></li>
+  </ol>
+  <p class="big">Klientka kupuje plan. Produkty są częścią planu.</p>
+  <p class="tk">Plan z pomiarami to nowy program lojalnościowy.</p>
+  <p class="src">Źródła: McKinsey, State of Beauty 2025</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 63</p><h3>Pięć trendów, pięć ruchów sprzedażowych</h3><p class="sub">Połącz każdy trend z konkretnym działaniem w gabinecie.</p></div></div>
+  <ol class="steps">
+    <li><span><b>Skin Longevity.</b> Sprzedawaj plany i abonamenty na 6 i 12 miesięcy, a nie pojedyncze wizyty</span></li>
+    <li><span><b>Bariera i mikrobiom.</b> Zaproponuj nazwaną „fazę odbudowy” przed intensywną serią</span></li>
+    <li><span><b>Estetyka regeneracyjna.</b> Pakiety przed zabiegiem i po nim, we współpracy z lekarzami</span></li>
+    <li><span><b>Personalizacja.</b> Mapa skóry + zdjęcia co 6–8 tygodni: widoczny postęp zatrzymuje klientki</span></li>
+    <li><span><b>Dowody zamiast szumu.</b> Tłumacz dowody prosto, pokazuj udokumentowane efekty, nigdy nie obiecuj za dużo</span></li>
+  </ol>
+  <p class="tk">Każdy trend staje się usługą, którą możesz sprzedać.</p>
+  <p class="src">Źródła: McKinsey, State of Beauty 2025 · Euromonitor, Top Five Trends 2026–27</p>
+</article>
+</section>
+
+<section class="ch" id="r10">
+<div class="chh"><span class="num">10</span><div><p class="eyebrow">Rozdział 10</p><h2>Najważniejsze wnioski</h2></div></div>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 64</p><h3>10 sekretów profesjonalistki</h3><p class="sub">O czym powinna pamiętać każda kosmetolog.</p></div></div>
+  <ol class="steps">
+    <li><span>Dobieraj według stanu skóry, nigdy wyłącznie według wieku</span></li>
+    <li><span>Dwa sygnały podrażnienia = najpierw odbudowa</span></li>
+    <li><span>Dopasuj protokół do typu skóry i jej tolerancji</span></li>
+    <li><span>Wyższy procent nie znaczy mocniej: efekty buduje tolerancja</span></li>
+    <li><span>Blask jest natychmiastowy; widoczna zmiana najpóźniej po 4 tygodniach</span></li>
+    <li><span>Przerwa od substancji aktywnych 4–7 dni wokół zabiegu</span></li>
+    <li><span>SPF każdego dnia, przez cały rok</span></li>
+    <li><span>Skóra w menopauzie: odbuduj, potem delikatnie stymuluj</span></li>
+    <li><span>Gabinet i dom mówią jednym językiem</span></li>
+    <li><span>Mierz: zdjęcia + mapa skóry co najmniej raz na 4 tygodnie</span></li>
+  </ol>
+  <p class="src">Źródła: Hughes i wsp., Ann Intern Med 2013 · Ye i wsp., JEADV 2019</p>
+</article>
+<article class="s">
+  <div class="top"><div><p class="n">SLAJD 65</p><h3>AGE DELAY 2027: pięć przesłań</h3><p class="sub">Zrozum. Personalizuj. Odbuduj. Odmładzaj.</p></div></div>
+  <ol class="steps">
+    <li><span class="big">Nie goń za trendami. Zrozum skórę.</span></li>
+    <li><span class="big">Innowacja nie polega na robieniu więcej. Polega na robieniu tego, co dla skóry właściwe.</span></li>
+    <li><span class="big">Zanim zaczniesz stymulować, oceń. Zanim zwiększysz intensywność, odbuduj.</span></li>
+    <li><span class="big">Zabiegi profesjonalne i pielęgnacja domowa to dwie części tej samej drogi.</span></li>
+    <li><span class="big">Personalizacja to przyszłość profesjonalnej kosmetologii.</span></li>
+  </ol>
+  <p class="tk">Właściwy zabieg, we właściwym czasie, dla właściwej skóry.</p>
+</article>
+</section>
+
+<section class="ch" id="zrodla">
+<article class="s">
+  <div class="top"><div><p class="n">BIBLIOGRAFIA</p><h3>Najważniejsze źródła</h3></div></div>
+  <ul class="pts src">
+    <li>Hughes MCB i wsp. Sunscreen and prevention of skin aging: a randomized trial. Ann Intern Med. 2013;158(11):781–790. PMID 23732711</li>
+    <li>Flament F i wsp. Effect of the sun on visible clinical signs of aging in Caucasian skin. Clin Cosmet Investig Dermatol. 2013;6:221–232. PMID 24101874</li>
+    <li>López-Otín C i wsp. Hallmarks of aging: An expanding universe. Cell. 2023;186(2):243–278. PMID 36599349</li>
+    <li>Ye L i wsp. Topical applications of an emollient reduce circulating pro-inflammatory cytokine levels in chronically aged humans. JEADV. 2019;33(11). PMID 30835878</li>
+    <li>Brincat M i wsp. Sex hormones and skin collagen content in postmenopausal women. Br Med J. 1983;287:1337</li>
+    <li>Menopause and facial skin microbiomes: a pilot study. Front Aging. 2024;5:1353082. PMID 38577131</li>
+    <li>Zonari A i wsp. Double-blind, vehicle-controlled clinical investigation of peptide OS-01. J Cosmet Dermatol. 2024. PMID 38400612</li>
+    <li>Swaney MH i wsp. Aging-dependent skin microbiome alterations. Front Aging. 2025. doi:10.3389/fragi.2025.1644012</li>
+    <li>Pediatric Skin Care Regimens on TikTok. Pediatrics, lipiec 2025</li>
+    <li>Exosome-Based Therapies in Dermatology: A Scoping Review. PMID 41931695</li>
+    <li>Domaszewska-Szostek A i wsp. Effectiveness of Extracellular Vesicle Application in Skin Aging Treatment and Regeneration. 2025. PMID 40076975</li>
+    <li>Rozporządzenie (WE) nr 1223/2009 dotyczące produktów kosmetycznych, załącznik II, pozycja 416</li>
+    <li>U.S. FDA. Public Safety Notification on Exosome Products, 6.12.2019</li>
+    <li>Pickart L, Margolina A. Regenerative and Protective Actions of the GHK-Cu Peptide. Int J Mol Sci. 2018;19(7):1987. PMID 29986520</li>
+    <li>Calacattawi R i wsp. Tranexamic acid as a therapeutic option for melasma management: meta-analysis. J Dermatolog Treat. 2024;35(1)</li>
+    <li>Dhaliwal S i wsp. Topical bakuchiol and retinol for facial photoageing. Br J Dermatol. 2019;180(2):289–296. PMID 29947134</li>
+    <li>Boo YC. Nicotinamide (Niacinamide) to Control Skin Aging and Pigmentation. Antioxidants. 2021;10(8):1315. PMID 34439563</li>
+    <li>Ergothioneine Protects Against UV-Induced Oxidative Stress. Clin Cosmet Investig Dermatol. 2024;17:1309–1319</li>
+    <li>Euromonitor International. Top Five Trends Shaping Beauty and Personal Care in 2026 and 2027</li>
+    <li>McKinsey &amp; Company / BoF. State of Beauty 2025</li>
+    <li>Materiały szkoleniowe Dermalosophy 2026: Cosmetician Training Booklet, Clinic Training Booklet, składy INCI serum i peelingów (dane firmy)</li>
+  </ul>
+</article>
+</section>
+
+<footer class="foot">
+  <p class="big">Dziękujemy</p>
+  <p>The Professional’s Choice for True Results</p>
+  <p>Zrozum. Personalizuj. Odbuduj. Odmładzaj.</p>
+  <p><a href="https://dermalosophy.com">dermalosophy.com</a></p>
+  <p>Materiał edukacyjny dla profesjonalistów. Zawsze stosuj instrukcje produktów i urządzeń oraz lokalne przepisy.</p>
+</footer>
+</div>
+</body>
+</html>
